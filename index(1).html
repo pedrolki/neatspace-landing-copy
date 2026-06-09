@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeatSpace - Free Up iPhone Space</title>
+  <meta name="description" content="NeatSpace helps you review photos, videos and contacts before deleting. Free up iPhone storage safely and privately." />
+  <meta name="theme-color" content="#f5f8ff" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f3f7ff 0%,#ffffff 52%,#f4f9ff 100%);color:#0d1728;line-height:1.35;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    .page{max-width:430px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#f3f7ff 0,#fff 58%,#f5f9ff 100%);box-shadow:0 0 60px rgba(49,94,173,.12);position:relative;overflow:hidden}
+    .blob{position:absolute;border-radius:999px;filter:blur(8px);opacity:.55;pointer-events:none}.b1{width:210px;height:210px;background:#c6eeff;right:-95px;top:-70px}.b2{width:170px;height:170px;background:#d7ffdc;left:-95px;top:380px}.b3{width:160px;height:160px;background:#e9d7ff;right:-85px;bottom:230px}
+    header{position:relative;padding:22px 22px 12px;display:flex;align-items:center;gap:12px}.app-icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#0ec7ff,#0f6bff 48%,#0cdf9a);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(20,112,255,.32);color:white;font-weight:900;font-size:25px;letter-spacing:-1px}.app-info{flex:1}.app-name{font-size:20px;font-weight:800;letter-spacing:-.4px}.app-sub{font-size:13px;color:#66758b;margin-top:2px}.get-mini{background:#0a84ff;color:#fff;font-size:15px;font-weight:800;padding:8px 19px;border-radius:999px;box-shadow:0 8px 18px rgba(10,132,255,.26)}
+    .hero{position:relative;padding:10px 22px 20px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#eef7ff;color:#1070e7;font-weight:800;font-size:12px;margin-bottom:14px;border:1px solid #d9ecff}.title{font-size:45px;line-height:0.98;font-weight:900;letter-spacing:-1.8px;margin-bottom:10px}.title span{display:block;color:#1075ff}.subtitle{font-size:17px;color:#536176;max-width:330px;margin:0 auto 18px}.cta{display:inline-flex;align-items:center;justify-content:center;background:#0a84ff;color:white;width:100%;height:58px;border-radius:18px;font-size:20px;font-weight:900;box-shadow:0 16px 34px rgba(10,132,255,.30);margin:6px 0 12px}.trust-row{display:flex;justify-content:center;gap:10px;color:#6b778a;font-size:13px;font-weight:700}.pill{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid #e6edf7;box-shadow:0 6px 16px rgba(27,65,120,.07)}
+    .phone-card{margin:16px auto 10px;width:315px;border-radius:32px;background:#0f172a;padding:11px;box-shadow:0 22px 52px rgba(13,33,69,.28);position:relative}.phone-screen{border-radius:25px;background:linear-gradient(180deg,#ffffff,#f3f8ff);padding:17px;overflow:hidden}.screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.screen-title{font-weight:900;font-size:17px}.scan-badge{font-size:12px;font-weight:800;color:#0c995b;background:#dcfff0;padding:6px 9px;border-radius:999px}.storage-box{background:white;border:1px solid #e7edf6;border-radius:20px;padding:15px;box-shadow:0 8px 20px rgba(20,53,92,.08);margin-bottom:12px}.storage-head{display:flex;justify-content:space-between;color:#56657a;font-size:13px;font-weight:700;margin-bottom:9px}.bar{height:13px;border-radius:999px;background:#e8eef7;overflow:hidden}.fill-before{height:100%;width:82%;background:linear-gradient(90deg,#ff9d42,#ff4e4e)}.fill-after{height:100%;width:49%;background:linear-gradient(90deg,#15c985,#0a84ff)}.gain{font-size:27px;font-weight:900;color:#0cb96f;margin-top:10px}.gain small{font-size:13px;color:#66758b;display:block;margin-top:2px}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:white;border-radius:17px;border:1px solid #e8eef7;padding:13px;text-align:left;box-shadow:0 6px 16px rgba(20,53,92,.06)}.metric strong{font-size:24px;display:block;color:#101927}.metric span{font-size:12px;color:#607087;font-weight:800}
+    section{position:relative;padding:22px}.section-title{font-size:28px;font-weight:900;letter-spacing:-.8px;margin-bottom:14px;text-align:center}.features{display:grid;gap:12px}.feature{display:flex;gap:13px;background:#fff;border:1px solid #e8eef7;border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(31,74,130,.08)}.ico{width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:21px;background:linear-gradient(145deg,#ebf7ff,#e7fff3);flex-shrink:0}.feature h3{font-size:17px;margin-bottom:4px}.feature p{font-size:14px;color:#5e6b80}.reviews{display:grid;gap:12px}.review{background:white;border:1px solid #e8eef7;border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(31,74,130,.08)}.stars{color:#ffb800;letter-spacing:1px;font-size:16px;margin-bottom:8px}.quote{font-size:15px;color:#253246;margin-bottom:10px}.who{font-size:13px;color:#738196;font-weight:800}.bottom-app{margin:6px 22px 32px;background:#111827;color:#fff;border-radius:26px;padding:18px;display:flex;align-items:center;gap:13px;box-shadow:0 18px 40px rgba(17,24,39,.28)}.bottom-app .app-icon{width:54px;height:54px;border-radius:15px;box-shadow:none}.bottom-copy{flex:1}.bottom-copy h3{font-size:18px}.bottom-copy p{font-size:13px;color:#b8c1d1;margin-top:2px}.get-dark{background:#fff;color:#0a84ff;font-weight:900;padding:10px 17px;border-radius:999px}.safe{font-size:11px;text-align:center;color:#8a96a8;padding:0 24px 24px}.safe a{color:#0a84ff;font-weight:800}.sticky{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(390px,calc(100% - 24px));z-index:20;display:none}.sticky a{display:flex;height:54px;align-items:center;justify-content:center;background:#0a84ff;color:#fff;border-radius:17px;font-size:18px;font-weight:900;box-shadow:0 14px 30px rgba(10,132,255,.36)}
+    @media(max-width:370px){.title{font-size:39px}.phone-card{width:292px}.hero,section{padding-left:18px;padding-right:18px}}
+    @media(min-height:760px){.sticky{display:block}.page{padding-bottom:72px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <header>
+      <div class="app-icon">N</div>
+      <div class="app-info"><div class="app-name">NeatSpace</div><div class="app-sub">Phone Cleaner</div></div>
+      <a class="get-mini app-link" href="https://apps.apple.com/us/app/neatspace-phone-cleaner/id6775168108">GET</a>
+    </header>
+    <div class="hero">
+      <div class="eyebrow">✓ Free to try · iPhone & iPad</div>
+      <h1 class="title">Free Up iPhone Space <span>Safely</span></h1>
+      <p class="subtitle">Find photos, videos and contacts to review before you delete anything.</p>
+      <a class="cta app-link" href="https://apps.apple.com/us/app/neatspace-phone-cleaner/id6775168108">Get It Free</a>
+      <div class="trust-row"><div class="pill">4+ Rating</div><div class="pill">iOS 16.4+</div><div class="pill">Private Review</div></div>
+      <div class="phone-card">
+        <div class="phone-screen">
+          <div class="screen-top"><div class="screen-title">Storage Scan</div><div class="scan-badge">Ready</div></div>
+          <div class="storage-box">
+            <div class="storage-head"><span>Before NeatSpace</span><span>Used: 58.2 GB</span></div>
+            <div class="bar"><div class="fill-before"></div></div>
+          </div>
+          <div class="storage-box">
+            <div class="storage-head"><span>After Review</span><span>Used: 36.4 GB</span></div>
+            <div class="bar"><div class="fill-after"></div></div>
+            <div class="gain">+21.8 GB <small>Potential space found</small></div>
+          </div>
+          <div class="mini-grid">
+            <div class="metric"><strong>1K+</strong><span>Photos to review</span></div>
+            <div class="metric"><strong>80%</strong><span>Video size check</span></div>
+            <div class="metric"><strong>3</strong><span>Cleanup queues</span></div>
+            <div class="metric"><strong>100%</strong><span>User confirmed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section>
+      <h2 class="section-title">Why NeatSpace?</h2>
+      <div class="features">
+        <div class="feature"><div class="ico">🖼️</div><div><h3>Similar Photo Review</h3><p>Find repeated photo angles, screenshots and clutter, then choose what to keep.</p></div></div>
+        <div class="feature"><div class="ico">🎬</div><div><h3>Large Video Cleanup</h3><p>Spot heavy videos that may be taking the most storage on your iPhone.</p></div></div>
+        <div class="feature"><div class="ico">👤</div><div><h3>Contact Cleanup</h3><p>Review duplicate or incomplete contacts before making any changes.</p></div></div>
+        <div class="feature"><div class="ico">🔒</div><div><h3>Private by Design</h3><p>Photos and contacts are reviewed on device. You stay in control.</p></div></div>
+        <div class="feature"><div class="ico">✅</div><div><h3>No Risky Auto Delete</h3><p>NeatSpace helps you review first. Nothing important should disappear by surprise.</p></div></div>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Users Love It</h2>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p class="quote">“Finally cleaned old screenshots and repeated photos without feeling rushed.”</p><div class="who">— iPhone user</div></div>
+        <div class="review"><div class="stars">★★★★★</div><p class="quote">“The review step makes it feel safer than random cleaner apps.”</p><div class="who">— NeatSpace user</div></div>
+        <div class="review"><div class="stars">★★★★★</div><p class="quote">“Simple scan, clear queues, and I decide what to delete.”</p><div class="who">— iPad user</div></div>
+      </div>
+    </section>
+    <div class="bottom-app">
+      <div class="app-icon">N</div>
+      <div class="bottom-copy"><h3>NeatSpace</h3><p>Free up space now</p></div>
+      <a class="get-dark app-link" href="https://apps.apple.com/us/app/neatspace-phone-cleaner/id6775168108">GET</a>
+    </div>
+    <p class="safe">NeatSpace does not claim to clean RAM, scan viruses, or delete system cache. Cleanup actions require user review and confirmation. <a href="https://apps.apple.com/us/app/neatspace-phone-cleaner/id6775168108">View on App Store</a>.</p>
+  </main>
+  <div class="sticky"><a class="app-link" href="https://apps.apple.com/us/app/neatspace-phone-cleaner/id6775168108">GET NeatSpace Free</a></div>
+  <script>
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const keys = ['pid','c','af_c_id','af_adset_id','af_ad_id','af_siteid','campaign_id','campaign_name','adset_id','adset_name','ad_id','ad_name','site_source_name','fbclid','utm_source','utm_medium','utm_campaign','utm_content'];
+      const stored = {};
+      keys.forEach(k => { if(params.get(k)) stored[k] = params.get(k); });
+      if(Object.keys(stored).length){ localStorage.setItem('neatspace_click_params', JSON.stringify(stored)); }
+      document.querySelectorAll('.app-link').forEach(link => {
+        link.addEventListener('click', function(){ localStorage.setItem('neatspace_last_click', new Date().toISOString()); });
+      });
+    })();
+  </script>
+</body>
+</html>
